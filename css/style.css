@@ -74,6 +74,21 @@ img {
   white-space: nowrap;
 }
 
+/* Five links: keep the wordmark centered, stack it on smaller laptops and tablets */
+@media (min-width: 701px) {
+  .nav { flex-wrap: nowrap; }
+  .nav-links { flex: 1 1 0; gap: clamp(18px, 2vw, 40px); }
+  .nav-links a { white-space: nowrap; }
+  .nav-links:last-child { justify-content: flex-end; }
+  .nav-wordmark { font-size: clamp(28px, 2.7vw, 52px); }
+}
+
+@media (min-width: 701px) and (max-width: 1379px) {
+  .nav { flex-wrap: wrap; justify-content: center; padding: 14px 32px; gap: 10px 28px; }
+  .nav-wordmark { order: -1; flex: 0 0 100%; text-align: center; font-size: 34px; }
+  .nav-links, .nav-links:last-child { flex: 0 0 auto; gap: 28px; }
+}
+
 /* ---------- Page heading (About / Projects / Interests / Contact) ---------- */
 
 .page-heading {
